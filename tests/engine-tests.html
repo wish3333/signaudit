@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignAudit engine tests</title>
+<style>
+  body { font: 15px/1.55 ui-sans-serif, system-ui, sans-serif; margin: 0; padding: 24px; background: #f7f8fa; color: #101828; }
+  h1 { font-size: 1.2rem; margin: 0 0 4px; }
+  p.sum { margin: 0 0 16px; color: #667085; }
+  .pass { color: #067647; font-weight: 700; }
+  .fail { color: #b42318; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid #e4e7ec; }
+  td { padding: 7px 10px; border-bottom: 1px solid #eef0f4; font-size: 13px; vertical-align: top; }
+  tr.bad td { background: #fef3f2; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>SignAudit engine tests</h1>
+<p class="sum" id="sum">Running…</p>
+<table><tbody id="rows"></tbody></table>
+
+<script src="../data/pricing-2026.js"></script>
+<script src="../calc.js"></script>
+<script src="engine.test.js"></script>
+<script>
+(function () {
+  var out = SA_TESTS.run();
+  var sum = document.getElementById('sum');
+  sum.innerHTML = out.passed === out.total
+    ? '<span class="pass">' + out.passed + '/' + out.total + ' passed.</span> The engine matches the numbers printed on the site.'
+    : '<span class="fail">' + (out.total - out.passed) + ' of ' + out.total + ' failed.</span>';
+  document.getElementById('rows').innerHTML = out.results.map(function (r) {
+    return '<tr class="' + (r.pass ? '' : 'bad') + '"><td>' + (r.pass ? '✓' : '✗') + '</td>' +
+      '<td>' + r.name + '</td>' +
+      '<td><code>' + JSON.stringify(r.actual) + '</code></td>' +
+      '<td><code>' + JSON.stringify(r.expected) + '</code></td></tr>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

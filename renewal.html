@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocuSign Renewal and Refund Date Calculator</title>
+<meta name="description" content="Work out when your e-signature contract renews, when the 30-day refund window closes, and the last day to send a non-renewal notice — with a checklist and a ready email.">
+<link rel="canonical" href="https://wish3333.github.io/signaudit/renewal.html">
+<meta property="og:title" content="When does your e-signature contract renew?">
+<meta property="og:description" content="Renewal date, 30-day refund deadline and the last comfortable day to send a non-renewal notice, from your contract start date.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wish3333.github.io/signaudit/renewal.html">
+<meta property="og:image" content="https://wish3333.github.io/signaudit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101828">
+<link rel="icon" href="icons/icon32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon128.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="renewal">
+<a class="skip" href="#clock">Skip to the renewal calculator</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"></rect>
+        <path d="M8 11h9M8 16h7" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
+        <path d="M11 21.5l3 3 7-8" stroke="#7ef0c0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      SignAudit
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Audit</a>
+      <a href="compare.html">Compare</a>
+      <a href="renewal.html" aria-current="page">Renewal</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="clock" style="padding-top:38px">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>30-day refund · 12-1 month term · <span data-verified>2026-12-03</span></p>
+      <h1 style="max-width:22ch">The refund is a 30-day window. The renewal is not.</h1>
+      <p class="lede" style="max-width:66ch">Every annual e-signature plan on this site renews by itself. DocuSign gives you one full refund inside 30 days of purchase; after that the 12 months are owed whether you send anything or not. Put in the day the contract started and get the dates that matter, the checklist, and a notice you can send.</p>
+
+      <div class="calc">
+        <form class="panel" autocomplete="off" novalidate>
+          <h2>Your contract</h2>
+
+          <div class="field">
+            <label for="r-start">Contract start date</label>
+            <input id="r-start" name="start" type="date">
+            <span class="hint">The day the first payment was taken, not the day you signed up for a trial.</span>
+          </div>
+
+          <div class="field">
+            <label for="r-vendor">Vendor</label>
+            <select id="r-vendor" name="vendor">
+              <option value="DocuSign" selected>DocuSign</option>
+              <option value="Dropbox Sign">Dropbox Sign</option>
+              <option value="BoldSign">BoldSign</option>
+              <option value="SignWell">SignWell</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="r-plan">Plan name</label>
+            <input id="r-plan" name="plan" type="text" value="Standard" maxlength="60">
+          </div>
+
+          <div class="field">
+            <label for="r-term">Billing term</label>
+            <select id="r-term" name="term">
+              <option value="annual" selected>Annual — renews every 12 months</option>
+              <option value="monthly">Monthly — renews every month</option>
+            </select>
+          </div>
+
+          <p class="hint" style="margin-top:-4px">Only the annual terms carry a commitment. Monthly plans on this site can be cancelled any time; the checklist below still applies, minus the notice.</p>
+        </form>
+
+        <aside class="result-light" aria-label="Renewal dates">
+          <p class="countdown"><span class="n" id="r-days">—</span><span class="u" id="r-daysnote">until the auto-renewal</span></p>
+          <p class="hint" id="r-error" hidden style="color:var(--bad)"></p>
+
+          <div id="r-body">
+            <div class="dates">
+              <div class="date-cell"><span class="dl">Renews on</span><span class="dv" id="r-renewal">—</span></div>
+              <div class="date-cell hot"><span class="dl">Full refund closes</span><span class="dv" id="r-refund">—</span></div>
+              <div class="date-cell"><span class="dl">Notice by</span><span class="dv" id="r-notice">—</span></div>
+              <div class="date-cell"><span class="dl">Last comfortable day</span><span class="dv" id="r-cancel">—</span></div>
+            </div>
+
+            <p class="note info" id="r-refundnote" style="background:#f4f6fb;color:var(--ink-2);border-color:#cfd6e0"></p>
+
+            <h2 style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px;font-weight:700">What to do, in order</h2>
+            <ul class="steps" id="r-steps"></ul>
+
+            <div class="email-actions">
+              <button type="button" class="btn" id="r-copy">Copy the email</button>
+              <button type="button" class="btn ghost" id="r-ics">Add both dates to a calendar</button>
+            </div>
+
+            <h2 style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px;font-weight:700">Non-renewal notice</h2>
+            <textarea id="r-email" aria-label="Non-renewal email" spellcheck="false"></textarea>
+            <p class="hint">Replace the signature line, then send it to the address on your invoice. Keep the reply: it is the record that the renewal was refused before the date.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Why the 30 days matter more than the price</h2>
+      <p class="sub">An annual plan is not a subscription you can leave when the seats no longer fit. It is a 12-month commitment that renews itself.</p>
+      <div class="cards two">
+        <div class="card">
+          <h3>DocuSign</h3>
+          <p>Annual plans are refundable in full <strong>once per customer</strong> inside 30 days of purchase. Past that, cancelling stops the next renewal — the current term stays payable to its end date. The pricing page states the annual contract explicitly; the <a href="docusign-annual-commitment.html">billing guide</a> breaks down the three columns.</p>
+        </div>
+        <div class="card">
+          <h3>BoldSign, SignWell, Dropbox Sign</h3>
+          <p>BoldSign's subscription fees are non-refundable but renew monthly, monthly or yearly, and you can cancel before the renewal date. SignWell states no annual contract at all. Dropbox Sign renews each billing period until cancelled. All three are easier to leave than a DocuSign annual plan, and none charges per envelope on its paid tiers.</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:18px">
+        <h3>Ask one question before the renewal</h3>
+        <p>“What did we actually send in the last twelve months, and what will next year cost with the overage included?” The answer decides whether renewing is cheaper than moving. The <a href="index.html#calc">audit calculator</a> works out the second half of that sentence.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <a href="index.html">Audit calculator</a>
+      <a href="compare.html">Compare prices</a>
+      <a href="renewal.html">Renewal clock</a>
+      <a href="docusign-annual-commitment.html">The annual commitment</a>
+      <a href="docusign-envelope-overage.html">Envelope overage</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <div>
+      <p class="legal"><strong>Verified <span data-verified>2026-12-03</span>.</strong> Refund and renewal terms from <a href="https://www.docusign.com/blog/docusign-plans-and-pricing" rel="noopener" target="_blank">DocuSign's pricing note</a>, <a href="https://boldsign.com/electronic-signature-pricing/" rel="noopener" target="_blank">BoldSign</a>, <a href="https://www.signwell.com/pricing/" rel="noopener" target="_blank">SignWell</a> and <a href="https://sign.dropbox.com/products/dropbox-sign/pricing" rel="noopener" target="_blank">Dropbox Sign</a>.</p>
+      <p class="legal">SignAudit is an independent tool, not affiliated with any vendor named here, and nothing on this page is legal advice. Your contract and the vendor's terms decide the dates; this page only does the arithmetic.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data/pricing-2026.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
