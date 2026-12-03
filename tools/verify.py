@@ -203,9 +203,12 @@ def audit_page(page: str) -> None:
         keys = set(re.findall(r"'(\w+)'", known.group(1))) if known else set()
         ok(body.group(1) in keys, f"{page}: app.js does not know data-page '{body.group(1)}'")
 
-    # Every external link that opens a new tab must be rel-safe.
+    # Every external link that opens a new tab must be rel-safe. A commercial
+    # link is written rel="sponsored noopener noreferrer", so noopener does not
+    # have to come first — only to be present in the rel value.
     for m in re.finditer(r'<a [^>]*target="_blank"[^>]*>', text):
-        ok('rel="noopener' in m.group(0) or "rel='noopener" in m.group(0),
+        ok(re.search(r'rel="[^"]*\bnoopener\b', m.group(0)) is not None
+           or re.search(r"rel='[^']*\bnoopener\b", m.group(0)) is not None,
            f"{page}: target=_blank without rel=noopener in {m.group(0)[:60]}")
 
 

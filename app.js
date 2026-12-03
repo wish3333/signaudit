@@ -1,8 +1,12 @@
 /* SignAudit page wiring.
  *
  * AFFILIATE_LINKS is the only place a link is defined. Replace a url with your
- * approved affiliate link and set isAffiliate: true — app.js then adds
- * rel="sponsored" and rewrites the disclosure. Nothing else needs editing.
+ * approved affiliate link and set isAffiliate: true — app.js then adds the
+ * commission sentence to the disclosure. Nothing else needs editing.
+ *
+ * Every card is a commercial recommendation and is marked
+ * rel="sponsored noopener noreferrer" either way; the HTML carries the same
+ * href, so a crawler or a script-less browser still sees a working link.
  */
 var AFFILIATE_LINKS = {
   boldsign: {
@@ -108,7 +112,7 @@ var AFFILIATE_LINKS = {
     if (!link) return;
     el.setAttribute('href', link.url);
     el.setAttribute('target', '_blank');
-    el.setAttribute('rel', link.isAffiliate ? 'sponsored noopener' : 'noopener');
+    el.setAttribute('rel', 'sponsored noopener noreferrer');
   }
 
   function copyText(value, done) {
